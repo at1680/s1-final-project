@@ -12,6 +12,7 @@ public class BlackjackMain {
     int cardValue=0;
     int cardA;
     int cardB;
+    BlackjackTable game = new BlackjackTable("Blackjack", "blackjacktable.jpeg", 350, 350);
 
     public void initializeGame(){
     cards.clear();
@@ -20,22 +21,59 @@ public class BlackjackMain {
         cards.add(card);
         }
     }
+    
 }
 
     public void runGame(){
         while (player.moneyLeft()<1000){
         bet=Integer.parseInt(this.askForInput("How much would you like to bet for this round?"));
+        playingTheGame:
             while (player.enoughMoney(bet)){
                 this.firstDealing();
+                if (player.hasBlackjack()){
+                    if (dealer.hasBlackjack()){
+                        game.displayMessage("It is a push. Both you and the dealer have 21.");
+                        break;
+                    }
+                }
+                answer=this.askForInput("You have " + player.handValue() + " in your hand. Would you like to hit or stand?");
+                while (answer.toLowerCase().equals("hit")){
+                        int x = rand.nextInt(cardSize());
+                        player.dealACard(cards.get(x));
+                        game.displayMessage("You drew a " + cards.get(x) + ".");
+                        cards.remove(x);
+                        if(player.bust()){
+                            game.displayMessage("You busted because you had " + player.handValue()+ ".");
+                            player.money -= bet;
+                            break playingTheGame;
+                        }
+                        answer=this.askForInput("You have " + player.handValue() + " in your hand. Would you like to hit or stand?");
+                    }
+                while (dealer.handValue()<17){
+                    int x = rand.nextInt(cardSize());
+                    dealer.dealACard(cards.get(x));
+                    game.displayMessage("The dealer drew a " + cards.get(x) + ".");
+                    cards.remove(x);
+                    if(dealer.bust()){
+                        game.displayMessage("The dealer busted because they had " + dealer.handValue()+ ".");
+                        player.money += bet;
+                        break playingTheGame;
+                    }
+                }
+                if(21-dealer.handValue()>21-player.handValue()){
+                    //player wins
+                }
+                if(21-dealer.handValue()<21-player.handValue()){
+                    //dealer wins
+                }
+                if(21-dealer.handValue()==21-player.handValue()){
+                    game.displayMessage("It is a push. Both you and the dealer have 21.");
+                    break;
+                }
+                }
             }
 
         }
-        // for (int x=0; x<2; x++){
-        //     if (player.ace()){
-        //         answer=this.askForInput("You have " + player.cardValue + " and one is an ace. Would you like to hit or stand?");
-        //     }
-        // }
-    }
 
     public void waitABeat(int ms){
         try {

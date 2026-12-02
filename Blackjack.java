@@ -6,20 +6,18 @@ public class Blackjack {
     Random rand = new Random();
     int money=100;
     BlackjackTable deal; //arraylist holds the cards to simulate the probabilities of a real deck
+    create an arraylist for the cards in the players hand
     int cardValue=0;
     int cardA=rand.nextInt(13)+1;
     int cardB=rand.nextInt(13)+1;
 
     public Blackjack(){
-        BlackjackTable deal = new BlackjackTable();
-        deal.setBackground(Color.WHITE);
     }
     public String newDeal(){
         return "Would you like to hit or stand?";
     }
 
     public String lose(){
-        deal.setBackground(Color.RED);
         return "Sorry, you have no money left. You lose.";
     }
 
@@ -89,5 +87,12 @@ public class Blackjack {
     public int handValue(){
         return cardValue;
     }
+
+    public boolean bust(){
+        if (cardValue>21)
+            return true;
+        return false;
+    }
+    
 
 }
