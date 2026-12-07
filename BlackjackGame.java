@@ -46,7 +46,8 @@ public class BlackjackGame {
 
 
                 if (player.ace()){
-                    answer=this.askForInput("You have " + (player.handValue()+10) + " in your hand and one is an ace. Would you like to hit or stand?");
+                    player.changeCardValue(10);
+                    answer=this.askForInput("You have " + player.handValue() + " in your hand and one is an ace. Would you like to hit or stand?");
                     while (answer.toLowerCase().equals("hit")){
                         int x = rand.nextInt(cards.size());
                         player.dealACard(cards.get(x));
