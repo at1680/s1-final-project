@@ -7,6 +7,7 @@ import java.io.IOException;
 public class BlackjackTable extends JFrame {
     private JLabel messageLabel;
     private Image backgroundImage;
+    private JPanel backgroundPanel;
 
     // Constructor: Sets up the window, background image, and text label
     public BlackjackTable(String title, String imagePath, int width, int height) {
@@ -49,6 +50,18 @@ public class BlackjackTable extends JFrame {
         setContentPane(backgroundPanel);
         setVisible(true);
     }
+
+    public void changeBackground(String imagePath) {
+    SwingUtilities.invokeLater(() -> {
+        try {
+            backgroundImage = ImageIO.read(new File(imagePath));
+            backgroundPanel.repaint();
+        } catch (IOException e) {
+            System.err.println("Could not load image: " + imagePath);
+            e.printStackTrace();
+        }
+    });
+}
 
     // Call this method whenever you want to print a message to the frame
     public void displayMessage(String message) {
