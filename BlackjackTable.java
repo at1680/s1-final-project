@@ -25,7 +25,7 @@ public class BlackjackTable extends JFrame {
         }
 
         // Create a custom JPanel that draws the image stretched to fit the window
-        JPanel backgroundPanel = new JPanel() {
+        backgroundPanel = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
@@ -34,11 +34,11 @@ public class BlackjackTable extends JFrame {
                 }
             }
         };
-        backgroundPanel.setLayout(new GridBagLayout()); // Helps center the text
+        backgroundPanel.setLayout(new BorderLayout()); // Helps center the text
 
         // Set up the label to display your messages
-        messageLabel = new JLabel("Initializing...", SwingConstants.CENTER);
-        messageLabel.setFont(new Font("Arial", Font.BOLD, 28));
+        messageLabel = new JLabel();
+        messageLabel.setFont(new Font("Arial", Font.BOLD, 15));
         messageLabel.setForeground(Color.WHITE); // Text color
         
         // Add a semi-transparent dark box behind the text so it's readable on any image
@@ -46,22 +46,36 @@ public class BlackjackTable extends JFrame {
         messageLabel.setBackground(new Color(0, 0, 0, 150)); 
         messageLabel.setBorder(BorderFactory.createEmptyBorder(15, 25, 15, 25));
 
-        backgroundPanel.add(messageLabel);
+        JPanel messagePanel = new JPanel();
+        messagePanel.setOpaque(false);
+        messagePanel.setLayout(new FlowLayout(FlowLayout.CENTER));
+
+        messagePanel.add(messageLabel);
+
+        backgroundPanel.add(messagePanel, BorderLayout.SOUTH);
         setContentPane(backgroundPanel);
         setVisible(true);
     }
 
     public void changeBackground(String imagePath) {
-    SwingUtilities.invokeLater(() -> {
         try {
-            backgroundImage = ImageIO.read(new File(imagePath));
-            backgroundPanel.repaint();
+            Image newImage = ImageIO.read(new File(imagePath));
+
+            if (newImage == null) {
+                System.out.println("Image could not be found or is not a supported format.");
+                return;
+            }
+
+            SwingUtilities.invokeLater(() -> {
+                backgroundImage = newImage;
+                backgroundPanel.repaint();
+            });
+
         } catch (IOException e) {
-            System.err.println("Could not load image: " + imagePath);
+            System.out.println("Could not load image: " + imagePath);
             e.printStackTrace();
         }
-    });
-}
+    }
 
     // Call this method whenever you want to print a message to the frame
     public void displayMessage(String message) {

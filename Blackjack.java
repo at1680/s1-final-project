@@ -8,6 +8,7 @@ public class Blackjack {
     int cardValue=0;
     private BlackjackTable setUp;
 
+
     public Blackjack(BlackjackTable table) {
         setUp = table;
     }
@@ -43,7 +44,6 @@ public class Blackjack {
         if (a==11||a==12||a==13){
             a=10;
         }
-        cardValue+=a;
         hand.add(a);
         return a;
     }
@@ -64,11 +64,29 @@ public class Blackjack {
     }
 
     public int handValue(){
+        cardValue=0;
+        int aces = 0;
+        for (int card:hand){
+            if (card==1){
+                aces++;
+                cardValue+=11;
+            }
+            else if (card>=10){
+                cardValue+=10;
+            }
+            else{
+                cardValue+=card;
+            }
+        }
+        while (cardValue > 21 && aces > 0) {
+            cardValue -= 10;
+            aces--;
+        }
         return cardValue;
     }
 
     public boolean bust(){
-        return cardValue>21;
+        return this.handValue()>21;
     }
     
     public void resetHand(){
