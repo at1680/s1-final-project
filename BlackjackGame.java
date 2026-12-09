@@ -1,4 +1,3 @@
-import java.io.File;
 import java.util.*;
 import javax.swing.*;
 
@@ -90,8 +89,8 @@ public class BlackjackGame {
                         cards.remove(x);
                         if(player.bust()){
                             game.displayMessage("You busted because you had " + player.handValue()+ ".");
-                            this.waitABeat(2000);
                             game.changeBackground("lose.jpeg");
+                            this.waitABeat(2000);                            
                             player.money -= bet;
                             break playingTheGame;
                         }
@@ -110,8 +109,8 @@ public class BlackjackGame {
                     game.displayMessage("The dealer has " + dealer.handValue() + ".");
                     if(dealer.bust()){
                         game.displayMessage("The dealer busted because they had " + dealer.handValue()+ ".");
-                        this.waitABeat(2000);
                         game.changeBackground("win.jpeg");
+                        this.waitABeat(2000);
                         player.money += bet;
                         break playingTheGame;
                     }

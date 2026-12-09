@@ -8,6 +8,7 @@ public class BlackjackTable extends JFrame {
     private JLabel messageLabel;
     private Image backgroundImage;
     private JPanel backgroundPanel;
+    private Timer messageTimer;
 
     // Constructor: Sets up the window, background image, and text label
     public BlackjackTable(String title, String imagePath, int width, int height) {
@@ -79,10 +80,21 @@ public class BlackjackTable extends JFrame {
 
     // Call this method whenever you want to print a message to the frame
     public void displayMessage(String message) {
-        // SwingUtilities.invokeLater ensures thread-safe UI updates
         SwingUtilities.invokeLater(() -> {
-            // Using HTML tags allows automatic line wrapping and multi-line text
-            messageLabel.setText("<html><div style='text-align: center;'>" + message + "</div></html>");
+
+        if (messageTimer != null) {
+            messageTimer.stop();
+        }
+
+        messageLabel.setText("<html><div style='text-align: center;'>"
+            + message + "</div></html>");
+
+        messageTimer = new Timer(2000, e -> {
+            messageLabel.setText("");
         });
+
+        messageTimer.setRepeats(false);
+        messageTimer.start();
+    });
     }
 }
