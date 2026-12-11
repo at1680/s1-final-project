@@ -173,29 +173,31 @@ public class BlackjackGame {
         cardDrawn=player.dealACard(cards.get(x));
         game.displayMessage("Your card...");
         game.changeBackground(cardDrawn+".jpeg");
-        this.waitABeat(1000);
-        cards.remove(x);
-
-        x=rand.nextInt(cards.size());
-        cardDrawn=dealer.dealACard(cards.get(x));
-        game.displayMessage("Dealer's card...");
-        game.changeBackground(cardDrawn+".jpeg");
-        this.waitABeat(1000);
+        this.waitABeat(3000);
         cards.remove(x);
 
         x =rand.nextInt(cards.size());
         cardDrawn=player.dealACard(cards.get(x));
         game.displayMessage("Your card...");
         game.changeBackground(cardDrawn+".jpeg");
-        this.waitABeat(1000);
+        this.waitABeat(3000);
         cards.remove(x);
 
         x=rand.nextInt(cards.size());
         cardDrawn=dealer.dealACard(cards.get(x));
         game.displayMessage("Dealer's card...");
         game.changeBackground(cardDrawn+".jpeg");
-        this.waitABeat(1000);
+        this.waitABeat(3000);
         cards.remove(x);
+
+        x=rand.nextInt(cards.size());
+        cardDrawn=dealer.dealACard(cards.get(x));
+        game.displayMessage("Dealer's card...");
+        game.changeBackground(cardDrawn+".jpeg");
+        this.waitABeat(3000);
+        cards.remove(x);
+
+        game.changeBackground("table.jpg");
     }
     
 }
