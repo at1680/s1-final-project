@@ -84,8 +84,10 @@ public class BlackjackGame {
                 while (answer.toLowerCase().equals("hit")){
                         int x = rand.nextInt(cards.size());
                         cardDrawn=player.dealACard(cards.get(x));
+                        game.changeBackground(cardDrawn+".jpeg");
                         game.displayMessage("You drew a " + cardDrawn + ".");
                         this.waitABeat(2000);
+                        game.changeBackground("table.jpg");
                         cards.remove(x);
                         if(player.bust()){
                             game.displayMessage("You busted because you had " + player.handValue()+ ".");
@@ -104,8 +106,10 @@ public class BlackjackGame {
                     x = rand.nextInt(cards.size());
                     cardDrawn=dealer.dealACard(cards.get(x));
                     game.displayMessage("The dealer drew a " + cardDrawn + ".");
+                    game.changeBackground(cardDrawn+".jpeg");
                     cards.remove(x);
                     this.waitABeat(2000);
+                    game.changeBackground("table.jpg");
                     game.displayMessage("The dealer has " + dealer.handValue() + ".");
                     if(dealer.bust()){
                         game.displayMessage("The dealer busted because they had " + dealer.handValue()+ ".");
@@ -166,19 +170,31 @@ public class BlackjackGame {
 
     public void firstDealing(){
         int x =rand.nextInt(cards.size());
-        player.dealACard(cards.get(x));
+        cardDrawn=player.dealACard(cards.get(x));
+        game.displayMessage("Your card...");
+        game.changeBackground(cardDrawn+".jpeg");
+        this.waitABeat(1000);
         cards.remove(x);
 
         x=rand.nextInt(cards.size());
-        dealer.dealACard(cards.get(x));
+        cardDrawn=dealer.dealACard(cards.get(x));
+        game.displayMessage("Dealer's card...");
+        game.changeBackground(cardDrawn+".jpeg");
+        this.waitABeat(1000);
         cards.remove(x);
 
         x =rand.nextInt(cards.size());
-        player.dealACard(cards.get(x));
+        cardDrawn=player.dealACard(cards.get(x));
+        game.displayMessage("Your card...");
+        game.changeBackground(cardDrawn+".jpeg");
+        this.waitABeat(1000);
         cards.remove(x);
 
         x=rand.nextInt(cards.size());
-        dealer.dealACard(cards.get(x));
+        cardDrawn=dealer.dealACard(cards.get(x));
+        game.displayMessage("Dealer's card...");
+        game.changeBackground(cardDrawn+".jpeg");
+        this.waitABeat(1000);
         cards.remove(x);
     }
     
